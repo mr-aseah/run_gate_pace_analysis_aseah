@@ -3525,7 +3525,7 @@ function printTeacherCompare(compareRes, a, b) {
   for (const r of rows) {
     body += `<tr><td>${escapeHtml(r.name)}</td><td>${escapeHtml(r.tag_id)}</td><td>${escapeHtml(r.training_band_display || r.training_band || "")}</td><td>${escapeHtml(r.napfa_band || "")}</td><td>${formatSec(r.avgSplit_A_s)}</td><td>${formatSec(r.avgSplit_B_s)}</td><td>${r.delta_avgSplit_s == null ? "" : r.delta_avgSplit_s.toFixed(1)}</td><td>${r.paceGap_B_s == null ? "" : r.paceGap_B_s.toFixed(1)}</td><td>${r.fade_B_s == null ? "" : r.fade_B_s.toFixed(1)}</td><td>${escapeHtml(r.status_A)}</td><td>${escapeHtml(r.status_B)}</td></tr>`;
   }
-  body += `</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),250);</script></body></html>`;
+  body += `</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),250);<\/script></body></html>`;
   const w = window.open("", "_blank");
   if (!w) return;
   w.document.open(); w.document.write(body); w.document.close();
@@ -3552,7 +3552,7 @@ function printStudentFeedbackPack(compareRes, finishedBothOnly=true) {
     html += `<div class="box"><b>2-week plan</b><ol><li>${escapeHtml(plan[0])}</li><li>${escapeHtml(plan[1])}</li><li>Repeat the same two sessions next week.</li></ol></div>`;
     html += `<div class="box"><b>Reflection:</b> What helped you keep going when it got hard — and what will you do earlier next time?</div></section>`;
   }
-  html += `<script>window.onload=()=>setTimeout(()=>window.print(),250);</script></body></html>`;
+  html += `<script>window.onload=()=>setTimeout(()=>window.print(),250);<\/script></body></html>`;
   const w = window.open("", "_blank");
   if (!w) return;
   w.document.open(); w.document.write(html); w.document.close();
